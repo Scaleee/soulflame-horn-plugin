@@ -59,6 +59,7 @@ import static org.mockito.ArgumentMatchers.anyFloat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -725,7 +726,8 @@ public class SoulflameHornAudioPluginTest
 	{
 		when(config.partyIntegration()).thenReturn(true);
 		when(partyService.isInParty()).thenReturn(true);
-		when(partyService.getLocalMember()).thenReturn(new PartyMember(1L));
+		PartyMember us = member(1L, null);
+		when(partyService.getLocalMember()).thenReturn(us);
 	}
 
 	private void givenAnAllyReportedToUs()
@@ -738,11 +740,19 @@ public class SoulflameHornAudioPluginTest
 		when(client.getTopLevelWorldView()).thenReturn(worldView);
 		doReturn(players).when(worldView).players();
 		when(players.iterator()).thenAnswer(invocation -> Arrays.asList(localPlayer, allyPlayer).iterator());
-		when(partyService.getLocalMember()).thenReturn(new PartyMember(1L));
-
-		PartyMember sender = new PartyMember(2L);
-		sender.setDisplayName("Zezima");
+		PartyMember us = member(1L, null), sender = member(2L, "Zezima");
+		when(partyService.getLocalMember()).thenReturn(us);
 		when(partyService.getMemberById(2L)).thenReturn(sender);
+	}
+
+	// RuneLite only creates party members inside its party package, so tests stand in a mock. Build one
+	// before stubbing with it: Mockito cannot start a stub while another is unfinished.
+	private static PartyMember member(long memberId, String displayName)
+	{
+		PartyMember member = mock(PartyMember.class);
+		when(member.getMemberId()).thenReturn(memberId);
+		when(member.getDisplayName()).thenReturn(displayName);
+		return member;
 	}
 
 	private EnticeStatusMessage lastSentMessage(int expectedCount)
@@ -855,7 +865,8 @@ public class SoulflameHornAudioPluginTest
 		nextTick();
 		verify(partyService, never()).send(any());
 
-		when(partyService.getLocalMember()).thenReturn(new PartyMember(1L));
+		PartyMember us = member(1L, null);
+		when(partyService.getLocalMember()).thenReturn(us);
 		nextTick();
 
 		assertEquals(Collections.singletonList(5), sentRadii(1));
