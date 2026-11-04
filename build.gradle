@@ -42,6 +42,12 @@ tasks.withType(JavaCompile).configureEach {
 	options.release.set(11)
 }
 
+// The plugin hub unpacks every dependency into the plugin jar and rejects any class that uses
+// javax.sound. Only jaco's decoder is used; its player, the one part on javax.sound, is left out.
+tasks.matching { it.name == 'runelitePluginHubPackage' }.configureEach {
+	exclude 'jaco/mp3/player/**'
+}
+
 // Guice 4.1 reflects into java.base, which is closed by default from JDK 16 onwards. The plugin hub
 // builds on Java 11 where this is a no-op, but it is needed to run locally on a newer JDK.
 def guiceJvmArgs = ['--add-opens', 'java.base/java.lang=ALL-UNNAMED']
