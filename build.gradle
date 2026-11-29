@@ -19,11 +19,6 @@ def pluginMainClass = 'soulflameaudio.SoulflameHornAudioLauncher'
 dependencies {
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
 
-	// mp3 decoding: RuneLite's audio player only reads what java.sound decodes, and plugins may
-	// not use java.sound. RuneLite's own build of this player carries JLayer's decoder, and the
-	// plugin hub trusts net.runelite libraries.
-	implementation group: 'net.runelite', name: 'jaco-mp3-player', version: '0.10.2-rl1'
-
 	compileOnly 'org.projectlombok:lombok:1.18.30'
 	annotationProcessor 'org.projectlombok:lombok:1.18.30'
 
@@ -40,12 +35,6 @@ version = '1.0-SNAPSHOT'
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 	options.release.set(11)
-}
-
-// The plugin hub unpacks every dependency into the plugin jar and rejects any class that uses
-// javax.sound. Only jaco's decoder is used; its player, the one part on javax.sound, is left out.
-tasks.matching { it.name == 'runelitePluginHubPackage' }.configureEach {
-	exclude 'jaco/mp3/player/**'
 }
 
 // Guice 4.1 reflects into java.base, which is closed by default from JDK 16 onwards. The plugin hub

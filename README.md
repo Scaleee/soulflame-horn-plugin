@@ -48,7 +48,8 @@ In a RuneLite party you see each member's horn radius in its own colour, and hea
 Turn on **Use Custom Audio**, then give any sound a file of your own.
 You can paste the path to a file, the path to a folder to play a random file from it each time, or just a file name from your `.runelite/soulflamehornaudio` folder.
 
-`.wav`, `.mp3`, `.au` and `.aiff` files all work.
+`.wav`, `.au` and `.aiff` files all work.
+An mp3 or any other format needs converting to `.wav` first.
 Leave a sound blank to keep the one that comes with the plugin.
 
 ## Playing with a party
