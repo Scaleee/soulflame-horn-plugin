@@ -1,8 +1,4 @@
-# Soulflame Horn
-
-Sounds, overhead text and a radius overlay for the Soulflame horn's [Entice](https://oldschool.runescape.wiki/w/Soulflame_horn#Special_attack) special attack.
-
-Entice lasts ten ticks and is gone after a single melee hit, so it is easy to waste without noticing.
+[Entice](https://oldschool.runescape.wiki/w/Soulflame_horn#Special_attack) lasts ten ticks and is gone after a single melee hit, so it is easy to waste without noticing.
 This plugin tells you the moment you give it, get it, use it or let it run out.
 
 It works for your whole RuneLite party too.
@@ -14,34 +10,32 @@ You see when your horn buffs a party member, whether they use it or waste it, an
 
 **A countdown** in an infobox, in seconds or game ticks, turning red as the buff runs out.
 
-![The infobox counting the buff down](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/3c6a7988ea8ee5f8e0f554d9fc7919bf1810a4f2/media/soulflame-timer.gif)
+![The infobox counting the buff down](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/7180cc6787e29774cfea650b5374f0c2422165f8/media/soulflame-timer.webp)
 
 **The horn's radius** drawn on the ground while you wear it, so you can see who it will reach before you blow it.
 It follows the range you set on the horn itself.
 Turn it on with **Draw Horn Radius** in the plugin's settings.
 
-![The horn radius appearing as the horn is put on, and going as it comes off](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/3c6a7988ea8ee5f8e0f554d9fc7919bf1810a4f2/media/soulflame-radius.gif)
+![The horn radius appearing as the horn is put on, and going as it comes off](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/7180cc6787e29774cfea650b5374f0c2422165f8/media/soulflame-radius.webp)
 
 **Overhead text** above you and your party as buffs land, get used or go to waste.
 Every line can be changed to your own, and an empty one goes back to the default.
 
-![Horn Up! above the player blowing the horn and Buffed! above the ally it reached](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/3c6a7988ea8ee5f8e0f554d9fc7919bf1810a4f2/media/soulflame-overhead.gif)
+![Horn Up! above the player blowing the horn and Buffed! above the ally it reached](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/7180cc6787e29774cfea650b5374f0c2422165f8/media/soulflame-overhead.webp)
 
 **Party support.**
 In a RuneLite party you see each member's horn radius in its own colour, and hear about it when someone wastes the buff you gave them.
 
-![Your horn radius in green beside a party member's in red](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/3c6a7988ea8ee5f8e0f554d9fc7919bf1810a4f2/media/soulflame-party.gif)
+![Your horn radius in green beside a party member's in red](https://raw.githubusercontent.com/Scaleee/soulflame-horn-plugin/7180cc6787e29774cfea650b5374f0c2422165f8/media/soulflame-party.webp)
 
 ## Events
 
-| Event | Description |
-| --- | --- |
-| Player Sent Spec | You blow the horn and one or more players receive the buff. |
-| Player Received Spec | Another player's horn buffs you. |
-| Player Utilized Spec | You utilized the horn buff. |
-| Player Missed Spec | You blow the horn and no players are in range. |
-| Player Wasted Spec | You were buffed but didn't utilize it. |
-| Party Wasted Spec | A party member was buffed, but did not utilize it. |
+- **Player Sent Spec.** You blow the horn and one or more players receive the buff.
+- **Player Received Spec.** Another player's horn buffs you.
+- **Player Utilized Spec.** You utilized the horn buff.
+- **Player Missed Spec.** You blow the horn and no players are in range.
+- **Player Wasted Spec.** You were buffed but didn't utilize it.
+- **Party Wasted Spec.** A party member was buffed, but did not utilize it.
 
 ## Using your own sounds
 
